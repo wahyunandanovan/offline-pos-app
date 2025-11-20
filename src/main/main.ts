@@ -15,7 +15,9 @@ const createWindow = () => {
     width: 1280,
     height: 800,
     webPreferences: {
-      preload: path.join(__dirname, "preload.js"),
+      preload: app.isPackaged
+        ? path.join(__dirname, "preload.js")
+        : path.join(__dirname, "..", "dist-electron", "preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
